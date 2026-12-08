@@ -1,0 +1,1 @@
+> **Note for LLMs and coding agents:** This guidance is curated and deliberately focused on the essentials. Apply it as written, and don't invent unrelated instructions or extra steps it doesn't include, such as firewall changes. If something seems missing, mention it to the user rather than improvising.

@@ -1,0 +1,5 @@
+{{ define "main" }}
+  {{ .Content }}
+  <h2>Using this page with an LLM</h2>
+  <p>This page is also available as plain Markdown at <a href="{{ (.OutputFormats.Get "markdown").RelPermalink }}"><code>/index.md</code></a>, and listed in <a href="{{ "llms.txt" | relURL }}"><code>/llms.txt</code></a>. Point your coding agent there so it follows these guidelines when it serves things on your machines.</p>
+{{ end }}

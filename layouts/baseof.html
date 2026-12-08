@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  {{- with .OutputFormats.Get "markdown" }}
+  <link rel="alternate" type="text/markdown" href="{{ .RelPermalink }}" title="Markdown version">
+  {{- end }}
+  <link rel="alternate" type="text/plain" href="{{ "llms.txt" | relURL }}" title="llms.txt">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 17px/1.6 system-ui, sans-serif; max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+    header, footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9rem; }
+    header { border-bottom: 1px solid #8884; padding-bottom: .75rem; margin-bottom: 2rem; }
+    footer { border-top: 1px solid #8884; padding-top: .75rem; margin-top: 3rem; opacity: .8; }
+    header a.site { font-weight: 600; text-decoration: none; color: inherit; }
+    pre { padding: .75rem 1rem; overflow-x: auto; border-radius: 4px; font-size: .85rem; }
+    code { font-size: .9em; }
+    table { border-collapse: collapse; } th, td { border: 1px solid #8886; padding: .3rem .6rem; text-align: left; }
+    blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid #8888; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="site" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    {{- with .OutputFormats.Get "markdown" }}
+    <a href="{{ .RelPermalink }}">View as Markdown</a>
+    {{- end }}
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer>
+    <span>{{ site.Title }}</span>
+    <span>For LLMs: <a href="{{ "llms.txt" | relURL }}">llms.txt</a></span>
+  </footer>
+</body>
+</html>

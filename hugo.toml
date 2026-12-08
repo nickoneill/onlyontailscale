@@ -1,0 +1,35 @@
+baseURL = "https://onlyontailscale.netlify.app/"
+locale = "en-us"
+title = "Only on Tailscale"
+disableKinds = ["taxonomy", "term"]
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.highlight]
+  noClasses = true
+  style = "github"
+
+# Plain-markdown output for LLMs and other machine readers.
+[mediaTypes."text/markdown"]
+  suffixes = ["md"]
+
+[outputFormats.markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  rel = "alternate"
+
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  root = true
+
+[outputs]
+  home = ["html", "markdown", "llms"]
+  section = ["html", "markdown"]
+  page = ["html", "markdown"]
+
+[params]
+  description = "A guide for humans and LLMs on serving sites and services securely over Tailscale — reachable on your tailnet, invisible to the public internet."
