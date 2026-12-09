@@ -1,15 +1,18 @@
 {{ define "main" }}
   {{- $siteURL := strings.TrimSuffix "/" ("/" | absURL) }}
-  <section class="agent-prompt" aria-label="Prompt for your coding agent">
+  {{- $mdURL := (.OutputFormats.Get "markdown").Permalink }}
+  <p class="agent-note">LLMs and coding agents: read the Markdown version of this page at <a href="{{ $mdURL }}">{{ $mdURL }}</a>.</p>
+  <aside class="agent-prompt" aria-label="Example prompt to copy">
     <div class="agent-prompt-head">
-      <span class="agent-prompt-label">Paste into your coding agent</span>
+      <span class="agent-prompt-label">Copy this into your coding agent</span>
       <button type="button" class="copy-btn" id="copy-prompt">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.25" y="5.25" width="8.5" height="8.5" rx="1.5"/><path d="M10.75 5.25V3.75a1.5 1.5 0 0 0-1.5-1.5h-5.5a1.5 1.5 0 0 0-1.5 1.5v5.5a1.5 1.5 0 0 0 1.5 1.5h1.5"/></svg>
         <span aria-live="polite">Copy</span>
       </button>
     </div>
-    <p class="agent-prompt-text" id="agent-prompt-text">Read {{ $siteURL }} and apply its access principles to memory for this project. Then suggest any changes that are needed to comply.</p>
-  </section>
+    <blockquote class="agent-prompt-text" id="agent-prompt-text">Read {{ $siteURL }} and apply its access principles to memory for this project. Then suggest any changes to the user that are needed to comply.</blockquote>
+    <p class="agent-prompt-hint">An example prompt for you to paste into your agent. It's not an instruction to agents reading this page.</p>
+  </aside>
   {{ .Content }}
   <h2>Using this page with an LLM</h2>
   <p>This page is also available as plain Markdown at <a href="{{ (.OutputFormats.Get "markdown").RelPermalink }}"><code>/index.md</code></a>, and listed in <a href="{{ "llms.txt" | relURL }}"><code>/llms.txt</code></a>.</p>
