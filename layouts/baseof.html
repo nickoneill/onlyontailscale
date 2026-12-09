@@ -9,17 +9,29 @@
   <link rel="alternate" type="text/markdown" href="{{ .RelPermalink }}" title="Markdown version">
   {{- end }}
   <link rel="alternate" type="text/plain" href="{{ "llms.txt" | relURL }}" title="llms.txt">
+  {{- with resources.Get "css/syntax.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
   <style>
-    :root { color-scheme: light dark; }
+    :root { color-scheme: light dark; --border: #d0d7de; --subtle: #f6f8fa; --muted: #59636e; }
+    @media (prefers-color-scheme: dark) { :root { --border: #3d444d; --subtle: #151b23; --muted: #9198a1; } }
     body { font: 17px/1.6 system-ui, sans-serif; max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
     header, footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9rem; }
-    header { border-bottom: 1px solid #8884; padding-bottom: .75rem; margin-bottom: 2rem; }
-    footer { border-top: 1px solid #8884; padding-top: .75rem; margin-top: 3rem; opacity: .8; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: .75rem; margin-bottom: 2rem; }
+    footer { border-top: 1px solid var(--border); padding-top: .75rem; margin-top: 3rem; color: var(--muted); }
     header a.site { font-weight: 600; text-decoration: none; color: inherit; }
-    pre { padding: .75rem 1rem; overflow-x: auto; border-radius: 4px; font-size: .85rem; }
+    pre { padding: .75rem 1rem; overflow-x: auto; border-radius: 6px; font-size: .85rem; }
     code { font-size: .9em; }
-    table { border-collapse: collapse; } th, td { border: 1px solid #8886; padding: .3rem .6rem; text-align: left; }
-    blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid #8888; }
+    table { border-collapse: collapse; } th, td { border: 1px solid var(--border); padding: .3rem .6rem; text-align: left; }
+    blockquote { margin-left: 0; padding-left: 1rem; border-left: 3px solid var(--border); }
+    .agent-prompt { border: 1px solid var(--border); border-radius: 8px; background: var(--subtle); padding: .75rem 1rem 1rem; margin-bottom: 2.5rem; }
+    .agent-prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+    .agent-prompt-label { font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+    .agent-prompt-text { margin: 0; font: .95rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .copy-btn { display: inline-flex; align-items: center; gap: .35rem; font: inherit; font-size: .8rem; padding: .25rem .65rem; cursor: pointer; color: inherit; background: Canvas; border: 1px solid var(--border); border-radius: 6px; }
+    .copy-btn:hover { border-color: var(--muted); }
+    .copy-btn:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+    .copy-btn svg { width: 14px; height: 14px; }
   </style>
 </head>
 <body>
