@@ -18,8 +18,8 @@ This page sets out the rules and checks for getting it right. It has two audienc
 1. Never bind to `0.0.0.0`, `::`, `*`, or an empty host (`:8080`).
 2. Bind the app to `127.0.0.1` and put `tailscale serve` in front of it.
 3. If you can't use `serve`, bind to the machine's Tailscale IP and nothing else.
-4. Never use `tailscale funnel`.
-5. Never change firewall settings.
+4. Don't use `tailscale funnel` unless the user explicitly asks for public access.
+5. Don't change firewall settings yourself. If a change seems needed, ask the user.
 6. Verify the bind address after starting.
 
 ## Preferred: `tailscale serve` + localhost
@@ -53,7 +53,7 @@ tailscale ip -6    # fd7a:115c:a1e0::…
 
 ## Firewall
 
-Don't add, remove, or change rules in `ufw`, `iptables`, `nftables`, `firewalld`, or cloud firewalls. Serving over Tailscale needs no firewall changes.
+Serving over Tailscale needs no firewall changes. Don't add, remove, or change rules in `ufw`, `iptables`, `nftables`, `firewalld`, or cloud firewalls yourself. If you think a change is needed, tell the user what and why, and let them make it.
 
 ## Verify
 
@@ -74,7 +74,7 @@ curl -m 5 http://<public-ip>:8000/
 curl -m 5 http://<lan-ip>:8000/
 ```
 
-`tailscale serve status` should not show `Funnel on`.
+`tailscale serve status` should not show `Funnel on` unless the user asked for public access.
 
 ## Working with existing settings
 
