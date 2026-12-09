@@ -76,13 +76,10 @@ curl -m 5 http://<lan-ip>:8000/
 
 `tailscale serve status` should not show `Funnel on`.
 
-## For LLMs and coding agents
+## Working with existing settings
 
-- Bind the app to `127.0.0.1` and run `tailscale serve --bg <port>`. Give the user the URL from `tailscale status --json` → `Self.DNSName` (drop the trailing dot).
-- Otherwise bind to the addresses from `tailscale ip -4` and `tailscale ip -6`. Never `0.0.0.0` or `::`.
-- Run `tailscale serve status` before adding an entry, so you don't overwrite an existing one.
-- Never run `tailscale funnel`.
-- Never run `ufw`, `iptables`, `nft`, or `firewall-cmd`, or edit cloud firewall rules. If a firewall seems to be in the way, stop and tell the user.
+- Check `tailscale serve status` before adding an entry, so you don't overwrite an existing one.
+- If a firewall seems to be in the way, stop and tell the user.
 - If `tailscale serve` says HTTPS isn't enabled for the tailnet, give the user the link it prints so they can enable it.
-- After starting, run `ss -ltnp` and report the actual bind address.
-- When done, stop the process and remove only the serve entry you added (`… off`). Don't run `tailscale serve reset`.
+- Report the URL (`tailscale status --json` → `Self.DNSName`, without the trailing dot) and the actual bind address from `ss -ltnp`.
+- When done, remove only the serve entry you added (`… off`). Don't run `tailscale serve reset`.
