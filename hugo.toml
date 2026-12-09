@@ -19,14 +19,8 @@ disableKinds = ["taxonomy", "term"]
   isPlainText = true
   rel = "alternate"
 
-[outputFormats.llms]
-  mediaType = "text/plain"
-  baseName = "llms"
-  isPlainText = true
-  root = true
-
 [outputs]
-  home = ["html", "markdown", "llms"]
+  home = ["html", "markdown"]
   section = ["html", "markdown"]
   page = ["html", "markdown"]
 

@@ -11,7 +11,7 @@ This page sets out the rules and checks for getting it right. It has two audienc
 - **Humans** deploying a service, who want a clear checklist.
 - **LLMs and coding agents** that are asked to "run this so I can see it from my laptop" or "deploy this internal tool". These guidelines are written so an agent can follow them directly and pick secure defaults without being told.
 
-The core principle throughout: **if something can only be reached over Tailscale, it should be impossible to reach any other way, and you should verify that rather than assume it.**
+**The core principle: if a service is meant to be reachable only over Tailscale, no other network should be able to reach it. Then verify it; don't assume it.**
 
 ## Rules
 

@@ -8,7 +8,6 @@
   {{- with .OutputFormats.Get "markdown" }}
   <link rel="alternate" type="text/markdown" href="{{ .RelPermalink }}" title="Markdown version">
   {{- end }}
-  <link rel="alternate" type="text/plain" href="{{ "llms.txt" | relURL }}" title="llms.txt">
   {{- with resources.Get "css/syntax.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
@@ -48,7 +47,6 @@
   </main>
   <footer>
     <span>{{ site.Title }}</span>
-    <span>For LLMs: <a href="{{ "llms.txt" | relURL }}">llms.txt</a></span>
   </footer>
 </body>
 </html>
