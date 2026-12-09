@@ -1,4 +1,4 @@
-baseURL = "https://onlyontailscale.netlify.app/"
+baseURL = "https://onlyontailscale.com/"
 locale = "en-us"
 title = "Only on Tailscale"
 disableKinds = ["taxonomy", "term"]
