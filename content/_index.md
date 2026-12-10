@@ -4,14 +4,14 @@ title: Only on Tailscale
 
 **Only on Tailscale** is a practical guide to running websites, dashboards, APIs, and internal tools that are reachable on your [Tailscale](https://tailscale.com) network (your *tailnet*) and nowhere else. They should not be on the public internet, the coffee-shop Wi-Fi, the cloud provider's network, or the LAN your server happens to share with other machines.
 
-Tailscale gives each of your devices a private, encrypted, identity-aware network. Putting a service on that network takes one command. Making sure it is *only* on that network is the part people get wrong. A server that listens on `0.0.0.0` or a "temporary" public tunnel can turn a private tool into a public one without any warning.
+Tailscale gives each of your devices a private, encrypted, identity-aware network. Asking LLMs to spin up a server often ends up with one that listens on `0.0.0.0`, leaving your work potentially exposed to the public internet.
 
 This page sets out the rules and checks for getting it right. It has two audiences:
 
 - **Humans** deploying a service, who want a clear checklist.
 - **LLMs and coding agents** that are asked to "run this so I can see it from my laptop" or "deploy this internal tool". These guidelines are written so an agent can follow them directly and pick secure defaults without being told.
 
-**The core principle: if a service is meant to be reachable only over Tailscale, no other network should be able to reach it. Then verify it; don't assume it.**
+**The core principle: if a service is meant to be reachable only over Tailscale, no other network should be able to reach it.**
 
 ## Rules
 
@@ -49,7 +49,7 @@ tailscale ip -6    # fd7a:115c:a1e0::…
 
 - Configure the service to listen on that address.
 - IPv4 and IPv6 are separate listeners. Bind both if you need both.
-- Start the service after Tailscale is up. Otherwise binding fails with `EADDRNOTAVAIL`.
+- Start the service after Tailscale is up, waiting until the interface is available if near boot. Otherwise binding fails with `EADDRNOTAVAIL`.
 
 ## Firewall
 

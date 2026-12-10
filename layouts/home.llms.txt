@@ -1,7 +1,0 @@
-# {{ site.Title }}
-
-> {{ site.Params.description }}
-
-The full guide is available as plain Markdown. The HTML page contains the same content.
-
-- [Only on Tailscale]({{ (.OutputFormats.Get "markdown").Permalink }})
