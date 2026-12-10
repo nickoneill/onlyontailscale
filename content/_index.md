@@ -4,7 +4,7 @@ title: Only on Tailscale
 
 **Only on Tailscale** is a practical guide to running websites, dashboards, APIs, and internal tools that are reachable on your [Tailscale](https://tailscale.com) network (your *tailnet*) and nowhere else. They should not be on the public internet, the coffee-shop Wi-Fi, the cloud provider's network, or the LAN your server happens to share with other machines.
 
-Tailscale gives each of your devices a private, encrypted, identity-aware network. Asking LLMs to spin up a server often ends up with one that listens on `0.0.0.0`, leaving your work potentially exposed to the public internet.
+Tailscale gives each of your devices a private, encrypted, identity-aware network, but asking an LLM to spin up a server often ends up with one listening on `0.0.0.0`, leaving your work potentially exposed to the public internet.
 
 This page sets out the rules and checks for getting it right. It has two audiences:
 
@@ -49,7 +49,7 @@ tailscale ip -6    # fd7a:115c:a1e0::…
 
 - Configure the service to listen on that address.
 - IPv4 and IPv6 are separate listeners. Bind both if you need both.
-- Start the service after Tailscale is up, waiting until the interface is available if near boot. Otherwise binding fails with `EADDRNOTAVAIL`.
+- Start the service after Tailscale is up (at boot, wait for the interface to appear). Otherwise binding fails with `EADDRNOTAVAIL`.
 
 ## Firewall
 
